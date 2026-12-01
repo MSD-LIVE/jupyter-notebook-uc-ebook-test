@@ -9,6 +9,10 @@ services:
     image: ghcr.io/msd-live/jupyter/uc-ebook-notebook:latest
     ports:
       - "8888:8888"
+    environment:
+      - DATA_DIR=/home/jovyan/data
     volumes:
+      # On AWS the dataset is mounted at /data and DATA_DIR points to it. Locally we mount it somewhere
+      # else and set DATA_DIR explicitly, so a notebook that hard-codes /data fails here, not on AWS.
       - ./data:/home/jovyan/data
       - ./notebooks:/home/jovyan/notebooks
