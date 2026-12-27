@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from sklearn.ensemble import GradientBoostingClassifier
 from copy import deepcopy
@@ -140,9 +141,9 @@ def plot_selected_tree_maps(rob_idx, time_period, factor1_idx, factor2_idx, sat_
     """
 
     # load rdm file
-    rdm_factors = np.loadtxt("data/DU_Factors.csv", delimiter=",")
+    rdm_factors = np.loadtxt(os.path.join(os.environ.get("DATA_DIR", "/data"), "DU_Factors.csv"), delimiter=",")
 
-    RDM_objectives = np.loadtxt("data/" + time_period + "_performance.csv", delimiter=",")
+    RDM_objectives = np.loadtxt(os.path.join(os.environ.get("DATA_DIR", "/data"), "") + time_period + "_performance.csv", delimiter=",")
 
     # indiv_robustness = np.loadtxt('../results/DU_reevaluation/robustness_form3_' + time_period + '.csv', delimiter=',')
     indiv_robustness = 0.95
@@ -397,12 +398,12 @@ def open_exploration(utility, objective, time_period, factor1, factor2, ax):
         return
 
     # load rdm file
-    rdm_factors = np.loadtxt("data/DU_Factors.csv", delimiter=",")
+    rdm_factors = np.loadtxt(os.path.join(os.environ.get("DATA_DIR", "/data"), "DU_Factors.csv"), delimiter=",")
 
-    RDM_objectives = np.loadtxt("data/" + time_period + "_performance.csv", delimiter=",")
+    RDM_objectives = np.loadtxt(os.path.join(os.environ.get("DATA_DIR", "/data"), "") + time_period + "_performance.csv", delimiter=",")
 
     # indiv_robustness = np.loadtxt('../results/DU_reevaluation/robustness_form3_' + time_period + '.csv', delimiter=',')
-    robustness = np.loadtxt("data/" + time_period + "_robustness.csv", delimiter=",")
+    robustness = np.loadtxt(os.path.join(os.environ.get("DATA_DIR", "/data"), "") + time_period + "_robustness.csv", delimiter=",")
     indiv_robustness = robustness[rob_idx]
     sat_crit = [0.98, 0.2, 0.8, 0.1, 5]
     SD_input = create_sd_input(RDM_objectives, sat_crit)
