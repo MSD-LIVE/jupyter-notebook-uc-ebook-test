@@ -42,7 +42,6 @@ msdbook requires `numpy<2`, so `pip install .` downgrades numpy 2.5.4 to 1.26.4,
       The notebook passes a `base` argument. msdbook `dev` (what the Dockerfile clones) has no `base` parameter; `main` does.
       `dev` has the latest changes (33 commits not on `main`) and the same notebook on `dev` has the same issue. To confirm with the notebook authors
       (also which branch to track). Not changed here.
-- [ ] Build via `docker compose build --pull` once the new base is on GHCR as `latest`.
 - [ ] **Suggestion: pin the msdbook clone to a commit or tag instead of `--branch=dev`.**
       The `dev` branch is unpinned, so the build can change (code, `numpy<2`, `importlib-metadata==4.11.3`) without any change in this repo.
       Fits the pinning step (section 11 of `msdlive-platform/jupyter/test-security/UPGRADE_PLAN_EMUDHRA_CA.md`).
